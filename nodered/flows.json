@@ -1,0 +1,1921 @@
+[
+    {
+        "id": "tab_main",
+        "type": "tab",
+        "label": "Hộp sức khỏe",
+        "disabled": false,
+        "info": "Hộp theo dõi sức khỏe — Nhóm 24.\nCác vùng trên dashboard đánh số ID 1–8 theo Bảng 1.1 trong thuyết minh."
+    },
+    {
+        "id": "tab_sim",
+        "type": "tab",
+        "label": "Giả lập ESP32 (tắt sẵn)",
+        "disabled": true,
+        "info": "Bật tab này (Enable flow) để thử dashboard khi chưa có phần cứng: gửi nhịp tim và nhiệt độ giả lên MQTT giống ESP32.\nNHỚ TẮT LẠI khi chạy với ESP32 thật."
+    },
+    {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "Mosquitto (máy này)",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_base",
+        "type": "ui-base",
+        "name": "Hộp theo dõi sức khỏe",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "none",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false,
+        "allowDebugView": false
+    },
+    {
+        "id": "ui_theme",
+        "type": "ui-theme",
+        "name": "Healthbox",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0f766e",
+            "bgPage": "#f1f4f8",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9dee5"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "14px",
+            "groupBorderRadius": "10px",
+            "widgetGap": "10px"
+        }
+    },
+    {
+        "id": "ui_page",
+        "type": "ui-page",
+        "name": "Hộp theo dõi sức khỏe — Bảng điều khiển",
+        "ui": "ui_base",
+        "path": "/home",
+        "icon": "heart-pulse",
+        "layout": "grid",
+        "theme": "ui_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "g_id1",
+        "type": "ui-group",
+        "name": "ID 1 · Nhịp tim hiện tại",
+        "page": "ui_page",
+        "width": "3",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "hb-id1",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "g_id3",
+        "type": "ui-group",
+        "name": "ID 3 · Nhiệt độ hiện tại",
+        "page": "ui_page",
+        "width": "3",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "hb-id3",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "g_id2",
+        "type": "ui-group",
+        "name": "ID 2 · Gửi nội dung xuống màn hình LCD",
+        "page": "ui_page",
+        "width": "6",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "hb-id2",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "g_id4",
+        "type": "ui-group",
+        "name": "ID 4 · Đèn LED trạng thái sức khỏe",
+        "page": "ui_page",
+        "width": "6",
+        "height": "1",
+        "order": 4,
+        "showTitle": true,
+        "className": "hb-id4",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "g_id7",
+        "type": "ui-group",
+        "name": "ID 7 · Thông báo nhanh",
+        "page": "ui_page",
+        "width": "3",
+        "height": "1",
+        "order": 5,
+        "showTitle": true,
+        "className": "hb-id7",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "g_id8",
+        "type": "ui-group",
+        "name": "ID 8 · Thông báo email",
+        "page": "ui_page",
+        "width": "3",
+        "height": "1",
+        "order": 6,
+        "showTitle": true,
+        "className": "hb-id8",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "g_id6",
+        "type": "ui-group",
+        "name": "ID 6 · Lịch sử nhịp tim và nhiệt độ",
+        "page": "ui_page",
+        "width": "12",
+        "height": "1",
+        "order": 7,
+        "showTitle": true,
+        "className": "hb-id6",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "c_sensors",
+        "type": "comment",
+        "z": "tab_main",
+        "name": "ID 1 & ID 3 — Nhận nhịp tim, nhiệt độ từ ESP32 qua MQTT",
+        "info": "ESP32 gửi số BPM lên healthbox/heartrate và nhiệt độ °C lên healthbox/temperature (dạng chuỗi số).",
+        "x": 250,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "in_hr",
+        "type": "mqtt in",
+        "z": "tab_main",
+        "name": "healthbox/heartrate",
+        "topic": "healthbox/heartrate",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "fn_hr"
+            ]
+        ]
+    },
+    {
+        "id": "in_temp",
+        "type": "mqtt in",
+        "z": "tab_main",
+        "name": "healthbox/temperature",
+        "topic": "healthbox/temperature",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "fn_temp"
+            ]
+        ]
+    },
+    {
+        "id": "fn_hr",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Xử lý nhịp tim",
+        "func": "// Chuyển chuỗi số từ ESP32 thành số, lưu giá trị mới nhất vào flow context\nconst v = Number(String(msg.payload).trim())\nif (!Number.isFinite(v) || v < 20 || v > 250) {\n    node.status({ fill: 'yellow', shape: 'ring', text: 'bỏ qua: ' + msg.payload })\n    return null\n}\nconst now = Date.now()\nconst value = Math.round(v * 1) / 1\nflow.set('latestBpm', { value, time: now })\nconst timeText = new Date(now).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })\nnode.status({ fill: 'green', shape: 'dot', text: value + ' BPM lúc ' + timeText })\nreturn { topic: 'bpm', payload: value, time: now, timeText }\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 100,
+        "wires": [
+            [
+                "tpl_hr",
+                "fn_save",
+                "fn_alert",
+                "fn_lcd",
+                "fn_led"
+            ]
+        ]
+    },
+    {
+        "id": "fn_temp",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Xử lý nhiệt độ",
+        "func": "// Chuyển chuỗi số từ ESP32 thành số, lưu giá trị mới nhất vào flow context\nconst v = Number(String(msg.payload).trim())\nif (!Number.isFinite(v) || v < -10 || v > 60) {\n    node.status({ fill: 'yellow', shape: 'ring', text: 'bỏ qua: ' + msg.payload })\n    return null\n}\nconst now = Date.now()\nconst value = Math.round(v * 10) / 10\nflow.set('latestTemp', { value, time: now })\nconst timeText = new Date(now).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })\nnode.status({ fill: 'green', shape: 'dot', text: value + ' °C lúc ' + timeText })\nreturn { topic: 'temp', payload: value, time: now, timeText }\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 180,
+        "wires": [
+            [
+                "tpl_temp",
+                "fn_save",
+                "fn_alert",
+                "fn_lcd",
+                "fn_led"
+            ]
+        ]
+    },
+    {
+        "id": "tpl_hr",
+        "type": "ui-template",
+        "z": "tab_main",
+        "group": "g_id1",
+        "page": "",
+        "ui": "",
+        "name": "Hiển thị nhịp tim",
+        "order": 1,
+        "width": "3",
+        "height": "2",
+        "head": "",
+        "format": "<template>\n  <div class=\"hb-metric\">\n    <div class=\"hb-metric-value\">\n      <span class=\"hb-num\">{{ msg && msg.payload != null ? msg.payload : '--' }}</span>\n      <span class=\"hb-unit\">BPM</span>\n    </div>\n    <div class=\"hb-metric-time\">\n      Cập nhật: {{ msg && msg.timeText ? msg.timeText : 'chưa có dữ liệu' }}\n    </div>\n  </div>\n</template>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 680,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "tpl_temp",
+        "type": "ui-template",
+        "z": "tab_main",
+        "group": "g_id3",
+        "page": "",
+        "ui": "",
+        "name": "Hiển thị nhiệt độ",
+        "order": 1,
+        "width": "3",
+        "height": "2",
+        "head": "",
+        "format": "<template>\n  <div class=\"hb-metric\">\n    <div class=\"hb-metric-value\">\n      <span class=\"hb-num\">{{ msg && msg.payload != null ? msg.payload : '--' }}</span>\n      <span class=\"hb-unit\">°C</span>\n    </div>\n    <div class=\"hb-metric-time\">\n      Cập nhật: {{ msg && msg.timeText ? msg.timeText : 'chưa có dữ liệu' }}\n    </div>\n  </div>\n</template>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 680,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c_id5",
+        "type": "comment",
+        "z": "tab_main",
+        "name": "ID 5 — Lưu bản ghi (thời gian, BPM, °C) lên MongoDB Atlas",
+        "info": "Mỗi lần nhận dữ liệu sẽ ghi một bản ghi gồm thời gian, nhịp tim, nhiệt độ mới nhất.\nĐể tránh đầy bộ nhớ gói Atlas miễn phí (512 MB), ghi tối đa 1 bản ghi / 5 giây.",
+        "x": 970,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "fn_save",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Lưu bản ghi (MongoDB Atlas)",
+        "func": "async function getCollection () {\n    const uri = env.get('MONGODB_URI')\n    if (!uri) throw new Error('Chưa cấu hình MONGODB_URI trong file .env')\n    let client = global.get('mongoClient')\n    if (!client) {\n        client = new mongodb.MongoClient(uri, { serverSelectionTimeoutMS: 10000, appName: 'healthbox-nodered' })\n        global.set('mongoClient', client)\n    }\n    await client.connect()   // gọi lại nhiều lần vẫn an toàn\n    return client.db(env.get('MONGODB_DB') || 'healthbox').collection('readings')\n}\n\nconst MIN_INTERVAL_MS = 5000   // tối đa 1 bản ghi / 5 giây\nconst STALE_MS = 15000         // giá trị cũ hơn 15 giây coi như không có\n\nif (!env.get('MONGODB_URI')) return null   // chưa cấu hình: trạng thái đỏ đã hiện trên node\n\nconst now = Date.now()\nif (now - (context.get('lastWrite') || 0) < MIN_INTERVAL_MS) return null\ncontext.set('lastWrite', now)\n\nconst b = flow.get('latestBpm')\nconst t = flow.get('latestTemp')\nconst doc = {\n    time: new Date(now),\n    bpm: b && now - b.time < STALE_MS ? b.value : null,\n    temperature: t && now - t.time < STALE_MS ? t.value : null\n}\nif (doc.bpm === null && doc.temperature === null) return null\n\ntry {\n    const col = await getCollection()\n    await col.insertOne(doc)\n    const n = (context.get('count') || 0) + 1\n    context.set('count', n)\n    node.status({ fill: 'green', shape: 'dot', text: 'đã lưu ' + n + ' bản ghi' })\n} catch (err) {\n    node.status({ fill: 'red', shape: 'ring', text: err.message.slice(0, 40) })\n    node.error('Lỗi lưu MongoDB: ' + err.message, msg)\n}\nreturn null\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "if (!env.get('MONGODB_URI')) {\n    node.status({ fill: 'red', shape: 'ring', text: 'chưa cấu hình MONGODB_URI' })\n} else {\n    node.status({ fill: 'grey', shape: 'ring', text: 'chờ dữ liệu' })\n}",
+        "finalize": "const client = global.get('mongoClient')\nif (client) {\n    global.set('mongoClient', undefined)\n    client.close().catch(() => {})\n}",
+        "libs": [
+            {
+                "var": "mongodb",
+                "module": "mongodb"
+            }
+        ],
+        "x": 720,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c_id6",
+        "type": "comment",
+        "z": "tab_main",
+        "name": "ID 6 — Biểu đồ lịch sử từ MongoDB Atlas",
+        "info": "Dashboard gửi khoảng thời gian -> truy vấn MongoDB Atlas -> gom nhóm thành ~240 điểm -> vẽ biểu đồ. Tự làm mới mỗi 60 giây.",
+        "x": 260,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "inj_hist_start",
+        "type": "inject",
+        "z": "tab_main",
+        "name": "Khi khởi động: 24 giờ",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 2,
+        "topic": "",
+        "payload": "24h",
+        "payloadType": "str",
+        "x": 170,
+        "y": 360,
+        "wires": [
+            [
+                "dd_range",
+                "fn_hist"
+            ]
+        ]
+    },
+    {
+        "id": "inj_hist_tick",
+        "type": "inject",
+        "z": "tab_main",
+        "name": "Làm mới mỗi 60 giây",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.5,
+        "topic": "",
+        "payload": "refresh",
+        "payloadType": "str",
+        "x": 170,
+        "y": 420,
+        "wires": [
+            [
+                "fn_hist"
+            ]
+        ]
+    },
+    {
+        "id": "dd_range",
+        "type": "ui-dropdown",
+        "z": "tab_main",
+        "group": "g_id6",
+        "name": "Khoảng thời gian",
+        "label": "Khoảng thời gian",
+        "tooltip": "",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "1 giờ qua",
+                "value": "1h",
+                "type": "str"
+            },
+            {
+                "label": "6 giờ qua",
+                "value": "6h",
+                "type": "str"
+            },
+            {
+                "label": "24 giờ qua",
+                "value": "24h",
+                "type": "str"
+            },
+            {
+                "label": "7 ngày qua",
+                "value": "7d",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "range",
+        "topicType": "str",
+        "className": "",
+        "typeIsComboBox": false,
+        "msgTrigger": "onChange",
+        "x": 400,
+        "y": 360,
+        "wires": [
+            [
+                "fn_hist"
+            ]
+        ]
+    },
+    {
+        "id": "fn_hist",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Truy vấn lịch sử (MongoDB Atlas)",
+        "func": "async function getCollection () {\n    const uri = env.get('MONGODB_URI')\n    if (!uri) throw new Error('Chưa cấu hình MONGODB_URI trong file .env')\n    let client = global.get('mongoClient')\n    if (!client) {\n        client = new mongodb.MongoClient(uri, { serverSelectionTimeoutMS: 10000, appName: 'healthbox-nodered' })\n        global.set('mongoClient', client)\n    }\n    await client.connect()   // gọi lại nhiều lần vẫn an toàn\n    return client.db(env.get('MONGODB_DB') || 'healthbox').collection('readings')\n}\n\nif (!env.get('MONGODB_URI')) {\n    node.status({ fill: 'red', shape: 'ring', text: 'chưa cấu hình MONGODB_URI' })\n    return null\n}\nconst RANGES = { '1h': 3600e3, '6h': 6 * 3600e3, '24h': 24 * 3600e3, '7d': 7 * 24 * 3600e3 }\nlet range = flow.get('histRange') || '24h'\nif (typeof msg.payload === 'string' && RANGES[msg.payload]) {\n    range = msg.payload\n    flow.set('histRange', range)\n}\nconst span = RANGES[range]\nconst since = new Date(Date.now() - span)\n// Gom dữ liệu thành khoảng ~240 điểm để biểu đồ nhẹ (tối thiểu 5 giây / điểm)\nconst bucket = Math.max(5000, Math.ceil(span / 240 / 1000) * 1000)\n\ntry {\n    const col = await getCollection()\n    const rows = await col.aggregate([\n        { $match: { time: { $gte: since } } },\n        { $group: {\n            _id: { $subtract: [{ $toLong: '$time' }, { $mod: [{ $toLong: '$time' }, bucket] }] },\n            bpm: { $avg: '$bpm' },\n            temperature: { $avg: '$temperature' }\n        } },\n        { $sort: { _id: 1 } }\n    ]).toArray()\n\n    const points = []\n    for (const r of rows) {\n        const x = Number(r._id)\n        if (r.bpm != null) points.push({ series: 'Nhịp tim (BPM)', x, y: Math.round(r.bpm) })\n        if (r.temperature != null) points.push({ series: 'Nhiệt độ (°C)', x, y: Math.round(r.temperature * 10) / 10 })\n    }\n    node.status({ fill: 'green', shape: 'dot', text: range + ': ' + rows.length + ' điểm' })\n    return { payload: points, action: 'replace' }\n} catch (err) {\n    node.status({ fill: 'red', shape: 'ring', text: err.message.slice(0, 40) })\n    node.error('Lỗi truy vấn MongoDB: ' + err.message, msg)\n    return null\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "const client = global.get('mongoClient')\nif (client) {\n    global.set('mongoClient', undefined)\n    client.close().catch(() => {})\n}",
+        "libs": [
+            {
+                "var": "mongodb",
+                "module": "mongodb"
+            }
+        ],
+        "x": 650,
+        "y": 400,
+        "wires": [
+            [
+                "chart_hist"
+            ]
+        ]
+    },
+    {
+        "id": "chart_hist",
+        "type": "ui-chart",
+        "z": "tab_main",
+        "group": "g_id6",
+        "name": "Biểu đồ lịch sử",
+        "label": "",
+        "order": 2,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 2,
+        "showLegend": true,
+        "removeOlder": "0",
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#c0392b",
+            "#2471a3",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "7",
+        "className": "",
+        "interpolation": "linear",
+        "x": 900,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "tpl_id5_note",
+        "type": "ui-template",
+        "z": "tab_main",
+        "group": "g_id6",
+        "page": "",
+        "ui": "",
+        "name": "Ghi chú ID 5",
+        "order": 3,
+        "width": "12",
+        "height": "1",
+        "head": "",
+        "format": "<template>\n  <div class=\"hb-note\">\n    <span class=\"hb-badge hb-badge-id5\">ID 5</span>\n    Dữ liệu được lưu theo thời gian và lấy từ cloud (MongoDB Atlas).\n  </div>\n</template>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 900,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c_id2",
+        "type": "comment",
+        "z": "tab_main",
+        "name": "ID 2 — Gửi nội dung xuống LCD1602",
+        "info": "Chọn câu có sẵn hoặc số liệu hiện tại -> xem trước 2 dòng -> bấm Gửi -> MQTT healthbox/lcd (retain) -> ESP32 -> LCD.\nLCD1602 không hiển thị tiếng Việt có dấu nên nội dung được bỏ dấu, tối đa 16 ký tự/dòng.",
+        "x": 230,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "inj_lcd_start",
+        "type": "inject",
+        "z": "tab_main",
+        "name": "Khi khởi động",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1,
+        "topic": "choice",
+        "payload": "live_both",
+        "payloadType": "str",
+        "x": 150,
+        "y": 600,
+        "wires": [
+            [
+                "dd_lcd",
+                "fn_lcd"
+            ]
+        ]
+    },
+    {
+        "id": "dd_lcd",
+        "type": "ui-dropdown",
+        "z": "tab_main",
+        "group": "g_id2",
+        "name": "Chọn nội dung LCD",
+        "label": "Nội dung",
+        "tooltip": "",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "Nhắc uống thuốc",
+                "value": "medicine",
+                "type": "str"
+            },
+            {
+                "label": "Đo lại nhịp tim",
+                "value": "remeasure",
+                "type": "str"
+            },
+            {
+                "label": "Nghỉ ngơi",
+                "value": "rest",
+                "type": "str"
+            },
+            {
+                "label": "Gọi người nhà",
+                "value": "call_family",
+                "type": "str"
+            },
+            {
+                "label": "Nhịp tim hiện tại",
+                "value": "live_bpm",
+                "type": "str"
+            },
+            {
+                "label": "Nhiệt độ hiện tại",
+                "value": "live_temp",
+                "type": "str"
+            },
+            {
+                "label": "Nhịp tim + nhiệt độ hiện tại",
+                "value": "live_both",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "choice",
+        "topicType": "str",
+        "className": "",
+        "typeIsComboBox": false,
+        "msgTrigger": "onChange",
+        "x": 360,
+        "y": 600,
+        "wires": [
+            [
+                "fn_lcd"
+            ]
+        ]
+    },
+    {
+        "id": "btn_lcd",
+        "type": "ui-button",
+        "z": "tab_main",
+        "group": "g_id2",
+        "name": "Nút Gửi",
+        "label": "Gửi xuống LCD",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "send",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "send",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 380,
+        "y": 660,
+        "wires": [
+            [
+                "fn_lcd"
+            ]
+        ]
+    },
+    {
+        "id": "fn_lcd",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Soạn nội dung LCD",
+        "func": "// msg.topic: 'choice' (chọn nội dung) | 'send' (bấm Gửi) | 'bpm' / 'temp' (số liệu mới)\nconst COLS = 16\nif (msg.topic === 'choice') flow.set('lcdChoice', msg.payload)\nconst choice = flow.get('lcdChoice') || 'live_both'\n\nconst b = flow.get('latestBpm')\nconst t = flow.get('latestTemp')\nconst bpm = b ? String(b.value) : '--'\nconst temp = t ? t.value.toFixed(1) : '--'\n\nconst TEXTS = {\n    medicine:    ['DA DEN GIO', 'UONG THUOC'],\n    remeasure:   ['VUI LONG', 'DO LAI NHIP TIM'],\n    rest:        ['HAY NGHI NGOI', 'VA THU GIAN'],\n    call_family: ['HAY GOI DIEN', 'CHO NGUOI NHA'],\n    live_bpm:    ['NHIP TIM', bpm + ' BPM'],\n    live_temp:   ['NHIET DO', temp + ' \\u00B0C'],\n    live_both:   ['BPM: ' + bpm, 'NHIET DO: ' + temp + '\\u00B0C']\n}\n// Nếu chỉ có số liệu mới mà đang chọn câu cố định thì không cần cập nhật\nif ((msg.topic === 'bpm' || msg.topic === 'temp') && !choice.startsWith('live_')) return null\n\n// Bỏ dấu tiếng Việt (giữ lại ký hiệu độ °), viết hoa, cắt 16 ký tự\nconst clean = (s) => String(s)\n    .replace(/đ/g, 'd').replace(/Đ/g, 'D')\n    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')\n    .replace(/[^\\x20-\\x7E\\u00B0]/g, '')\n    .toUpperCase()\n    .slice(0, COLS)\nconst lines = (TEXTS[choice] || TEXTS.live_both).map(clean)\n\nconst preview = { payload: lines }\nif (msg.topic !== 'send') return [preview, null, null]\n\nconst mqttMsg = { topic: 'healthbox/lcd', payload: lines.join('\\n'), retain: true, qos: 1 }\nnode.status({ fill: 'blue', shape: 'dot', text: 'đã gửi: ' + lines.join(' | ') })\nconst notify = { payload: 'Đã gửi xuống LCD: ' + lines.join(' / ') }\nreturn [preview, mqttMsg, notify]\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 620,
+        "wires": [
+            [
+                "tpl_lcd_preview"
+            ],
+            [
+                "mqtt_out"
+            ],
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "tpl_lcd_preview",
+        "type": "ui-template",
+        "z": "tab_main",
+        "group": "g_id2",
+        "page": "",
+        "ui": "",
+        "name": "Xem trước LCD",
+        "order": 2,
+        "width": "6",
+        "height": "2",
+        "head": "",
+        "format": "<template>\n  <div class=\"hb-lcd-wrap\">\n    <div class=\"hb-lcd-label\">Xem trước trên LCD:</div>\n    <div class=\"hb-lcd\">\n      <div class=\"hb-lcd-line\">{{ line(0) }}</div>\n      <div class=\"hb-lcd-line\">{{ line(1) }}</div>\n    </div>\n  </div>\n</template>\n<script>\nexport default {\n  methods: {\n    line (i) {\n      const lines = this.msg && Array.isArray(this.msg.payload) ? this.msg.payload : []\n      return (lines[i] || '').padEnd(16, ' ')\n    }\n  }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 870,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c_id4",
+        "type": "comment",
+        "z": "tab_main",
+        "name": "ID 4 — Đèn LED trạng thái (tự động / điều khiển tay)",
+        "info": "Chế độ tự động: dựa vào nhịp tim và nhiệt độ mới nhất, Node-RED chọn đèn xanh / vàng / đỏ rồi gửi MQTT healthbox/led -> ESP32 -> LED.\nChế độ tay: 3 công tắc trên dashboard bật/tắt từng đèn (luồng Web FE -> ESP32 -> LED như thuyết minh).\nGạt bất kỳ công tắc đèn nào sẽ tự chuyển sang chế độ tay.",
+        "x": 260,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "sw_auto",
+        "type": "ui-switch",
+        "z": "tab_main",
+        "name": "Chế độ tự động",
+        "label": "Tự động theo nhịp tim & nhiệt độ",
+        "group": "g_id4",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "mode",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "#0f766e",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 760,
+        "wires": [
+            [
+                "fn_led"
+            ]
+        ]
+    },
+    {
+        "id": "sw_red",
+        "type": "ui-switch",
+        "z": "tab_main",
+        "name": "LED đỏ",
+        "label": "Đỏ",
+        "group": "g_id4",
+        "order": 3,
+        "width": "2",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "red",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "#c0392b",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 800,
+        "wires": [
+            [
+                "fn_led"
+            ]
+        ]
+    },
+    {
+        "id": "sw_yellow",
+        "type": "ui-switch",
+        "z": "tab_main",
+        "name": "LED vàng",
+        "label": "Vàng",
+        "group": "g_id4",
+        "order": 4,
+        "width": "2",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "yellow",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "#d4ac0d",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 840,
+        "wires": [
+            [
+                "fn_led"
+            ]
+        ]
+    },
+    {
+        "id": "sw_green",
+        "type": "ui-switch",
+        "z": "tab_main",
+        "name": "LED xanh",
+        "label": "Xanh",
+        "group": "g_id4",
+        "order": 5,
+        "width": "2",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "green",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "#1e8449",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 880,
+        "wires": [
+            [
+                "fn_led"
+            ]
+        ]
+    },
+    {
+        "id": "inj_led_restore",
+        "type": "inject",
+        "z": "tab_main",
+        "name": "Khi khởi động",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1.5,
+        "topic": "restore",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 920,
+        "wires": [
+            [
+                "fn_led"
+            ]
+        ]
+    },
+    {
+        "id": "inj_led_tick",
+        "type": "inject",
+        "z": "tab_main",
+        "name": "Mỗi 5 giây",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.5,
+        "topic": "tick",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 960,
+        "wires": [
+            [
+                "fn_led"
+            ]
+        ]
+    },
+    {
+        "id": "fn_led",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Đèn LED trạng thái",
+        "func": "// ---------------------------------------------------------------------------\n// Ngưỡng hiển thị (người lớn, lúc nghỉ). Mức ĐỎ trùng ngưỡng cảnh báo ID 7, 8.\n//   XANH  : BPM 60–100           và nhiệt độ 36,0–37,5 °C\n//   VÀNG  : BPM 50–59 / 101–120  hoặc nhiệt độ 35,0–35,9 / 37,6–38,0 °C\n//   ĐỎ    : BPM < 50 / > 120     hoặc nhiệt độ > 38,0 °C\n// Nhiệt độ < 35 °C coi như đầu dò chưa đặt lên người -> bỏ qua.\n// Lấy mức xấu nhất của hai chỉ số. Số liệu cũ hơn 15 giây thì không tính.\n// ---------------------------------------------------------------------------\nconst BPM = { green: [60, 100], yellow: [50, 120] }\nconst TEMP = { green: [36.0, 37.5], yellow: [35.0, 38.0] }\nconst TEMP_VALID_MIN = 35.0\nconst STALE_MS = 15000\nconst LEVELS = ['green', 'yellow', 'red']\nconst LABEL = { green: 'Bình thường', yellow: 'Cần chú ý', red: 'Nguy hiểm', off: 'Chưa có dữ liệu' }\n\nlet mode = flow.get('ledMode', 'file') || 'auto'\nlet state = flow.get('led', 'file') || { red: false, yellow: false, green: false }\n// đầu ra: 0 MQTT, 1-3 công tắc đỏ/vàng/xanh, 4 công tắc chế độ, 5 ô trạng thái, 6 thông báo\nconst out = [null, null, null, null, null, null, null]\nconst showSwitches = (st) => { out[1] = { payload: st.red }; out[2] = { payload: st.yellow }; out[3] = { payload: st.green } }\nconst sendLeds = (st) => { out[0] = { topic: 'healthbox/led', payload: JSON.stringify(st), retain: true, qos: 1 } }\nconst manualStatus = () => ({ payload: { mode: 'manual', color: 'manual', label: 'Điều khiển tay', parts: [] } })\n\nfunction levelOf (v, range) {\n    if (v >= range.green[0] && v <= range.green[1]) return 0\n    if (v >= range.yellow[0] && v <= range.yellow[1]) return 1\n    return 2\n}\nfunction evaluate () {\n    const now = Date.now()\n    const b = flow.get('latestBpm')\n    const t = flow.get('latestTemp')\n    const parts = []\n    let worst = -1\n    if (b && now - b.time < STALE_MS) {\n        const l = levelOf(b.value, BPM)\n        worst = Math.max(worst, l)\n        parts.push({ text: 'Nhịp tim ' + b.value + ' BPM', level: LEVELS[l] })\n    }\n    if (t && now - t.time < STALE_MS && t.value >= TEMP_VALID_MIN) {\n        const l = levelOf(t.value, TEMP)\n        worst = Math.max(worst, l)\n        parts.push({ text: 'Nhiệt độ ' + t.value.toFixed(1) + ' °C', level: LEVELS[l] })\n    }\n    return { color: worst < 0 ? 'off' : LEVELS[worst], parts }\n}\n\nif (msg.topic === 'mode') {\n    mode = msg.payload === true ? 'auto' : 'manual'\n    flow.set('ledMode', mode, 'file')\n    if (mode === 'manual') {\n        out[5] = manualStatus()\n        out[6] = { payload: 'Đã chuyển sang điều khiển LED bằng tay' }\n        node.status({ fill: 'blue', shape: 'ring', text: 'chế độ tay' })\n        return out\n    }\n    out[6] = { payload: 'LED tự động hiển thị trạng thái sức khỏe' }\n} else if (['red', 'yellow', 'green'].includes(msg.topic)) {\n    if (mode === 'auto') {\n        mode = 'manual'\n        flow.set('ledMode', mode, 'file')\n        out[4] = { payload: false }\n        out[6] = { payload: 'Đã chuyển sang chế độ điều khiển tay' }\n    }\n    state[msg.topic] = msg.payload === true\n    flow.set('led', state, 'file')\n    sendLeds(state)\n    out[5] = manualStatus()\n    const on = Object.keys(state).filter(k => state[k])\n    node.status({ fill: 'blue', shape: 'dot', text: 'tay: ' + (on.length ? on.join(', ') : 'tắt hết') })\n    return out\n} else if (msg.topic === 'restore') {\n    out[4] = { payload: mode === 'auto' }\n    showSwitches(state)\n    if (mode === 'manual') {\n        out[5] = manualStatus()\n        return out\n    }\n} else if (mode !== 'auto') {\n    return null   // chế độ tay: bỏ qua số liệu cảm biến\n}\n\n// ---- Chế độ tự động ----\nconst ev = evaluate()\nconst next = { red: ev.color === 'red', yellow: ev.color === 'yellow', green: ev.color === 'green' }\nconst changed = next.red !== state.red || next.yellow !== state.yellow || next.green !== state.green\nif (changed || msg.topic === 'mode' || msg.topic === 'restore') {\n    state = next\n    flow.set('led', state, 'file')\n    sendLeds(state)\n    showSwitches(state)\n}\nout[5] = { payload: { mode: 'auto', color: ev.color, label: LABEL[ev.color], parts: ev.parts } }\nconst fill = { green: 'green', yellow: 'yellow', red: 'red', off: 'grey' }[ev.color]\nnode.status({ fill, shape: 'dot', text: 'tự động: ' + LABEL[ev.color] })\nreturn out\n",
+        "outputs": 7,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 860,
+        "wires": [
+            [
+                "mqtt_out"
+            ],
+            [
+                "sw_red"
+            ],
+            [
+                "sw_yellow"
+            ],
+            [
+                "sw_green"
+            ],
+            [
+                "sw_auto"
+            ],
+            [
+                "tpl_led_status"
+            ],
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "tpl_led_status",
+        "type": "ui-template",
+        "z": "tab_main",
+        "group": "g_id4",
+        "page": "",
+        "ui": "",
+        "name": "Trạng thái LED",
+        "order": 2,
+        "width": "6",
+        "height": "3",
+        "head": "",
+        "format": "<template>\n  <div class=\"hb-ledstatus\">\n    <div class=\"hb-ledbadge\" :class=\"'hb-lv-' + (p.color || 'off')\">\n      <span class=\"hb-leddot\"></span>{{ p.label || 'Chưa có dữ liệu' }}\n    </div>\n    <div class=\"hb-ledparts\" v-if=\"p.parts && p.parts.length\">\n      <span v-for=\"it in p.parts\" :key=\"it.text\" class=\"hb-part\" :class=\"'hb-lv-' + it.level\">{{ it.text }}</span>\n    </div>\n    <div class=\"hb-ledhint\" v-else-if=\"p.mode === 'manual'\">Dùng 3 công tắc bên dưới để bật/tắt từng đèn.</div>\n    <div class=\"hb-ledhint\" v-else>Đặt ngón tay lên cảm biến hoặc đo nhiệt độ để đèn hiển thị.</div>\n    <div class=\"hb-ledlegend\">\n      <span><b class=\"hb-c-green\">Xanh</b> BPM 60–100 · 36,0–37,5 °C</span>\n      <span><b class=\"hb-c-yellow\">Vàng</b> BPM 50–59, 101–120 · 35,0–35,9 hoặc 37,6–38,0 °C</span>\n      <span><b class=\"hb-c-red\">Đỏ</b> BPM &lt; 50, &gt; 120 · trên 38,0 °C</span>\n    </div>\n  </div>\n</template>\n<script>\nexport default {\n  computed: {\n    p () { return (this.msg && this.msg.payload) || {} }\n  }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 700,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_out",
+        "type": "mqtt out",
+        "z": "tab_main",
+        "name": "Gửi MQTT tới ESP32",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 900,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "c_id78",
+        "type": "comment",
+        "z": "tab_main",
+        "name": "ID 7 & ID 8 — Cài đặt thông báo Telegram / email",
+        "info": "Cài đặt được lưu vào flow context (store \"file\") nên giữ nguyên khi khởi động lại Node-RED.\nKhi bật thông báo, hệ thống gửi một tin xác nhận để kiểm tra cấu hình.",
+        "x": 240,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "sw_tg",
+        "type": "ui-switch",
+        "z": "tab_main",
+        "name": "Bật Telegram",
+        "label": "Bật thông báo",
+        "group": "g_id7",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "enabled",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 1020,
+        "wires": [
+            [
+                "fn_tg_settings"
+            ]
+        ]
+    },
+    {
+        "id": "ti_tg",
+        "type": "ui-text-input",
+        "z": "tab_main",
+        "group": "g_id7",
+        "name": "Telegram nhận cảnh báo",
+        "label": "Gửi đến (@username Telegram)",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "topic": "target",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 170,
+        "y": 1060,
+        "wires": [
+            [
+                "fn_tg_settings"
+            ]
+        ]
+    },
+    {
+        "id": "sw_mail",
+        "type": "ui-switch",
+        "z": "tab_main",
+        "name": "Bật email",
+        "label": "Bật email",
+        "group": "g_id8",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "enabled",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 1120,
+        "wires": [
+            [
+                "fn_mail_settings"
+            ]
+        ]
+    },
+    {
+        "id": "ti_mail",
+        "type": "ui-text-input",
+        "z": "tab_main",
+        "group": "g_id8",
+        "name": "Email nhận cảnh báo",
+        "label": "Địa chỉ email",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "topic": "address",
+        "topicType": "str",
+        "mode": "email",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 170,
+        "y": 1160,
+        "wires": [
+            [
+                "fn_mail_settings"
+            ]
+        ]
+    },
+    {
+        "id": "btn_tg_now",
+        "type": "ui-button",
+        "z": "tab_main",
+        "group": "g_id7",
+        "name": "Nút Gửi Telegram ngay",
+        "label": "Gửi Telegram ngay",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "send",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "now",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 170,
+        "y": 1090,
+        "wires": [
+            [
+                "fn_tg_now"
+            ]
+        ]
+    },
+    {
+        "id": "btn_mail_now",
+        "type": "ui-button",
+        "z": "tab_main",
+        "group": "g_id8",
+        "name": "Nút Gửi email ngay",
+        "label": "Gửi email ngay",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "email-fast-outline",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "now",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 170,
+        "y": 1200,
+        "wires": [
+            [
+                "fn_mail_now"
+            ]
+        ]
+    },
+    {
+        "id": "fn_tg_now",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Soạn báo cáo (Telegram)",
+        "func": "// Bấm nút trên dashboard -> soạn báo cáo nhịp tim + nhiệt độ hiện tại -> gửi qua Telegram\nconst COOLDOWN_MS = 10000   // chống bấm liên tục\nconst STALE_MS = 15000      // số liệu cũ hơn 15 giây coi như không có\nconst BPM = { green: [60, 100], yellow: [50, 120] }\nconst TEMP = { green: [36.0, 37.5], yellow: [35.0, 38.0] }\nconst LABEL = ['Bình thường', 'Cần chú ý', 'Nguy hiểm']\n\nconst s = flow.get('telegram', 'file') || {}\nif (!s.target) return [null, { payload: 'Hãy nhập Telegram (@username hoặc chat ID) trước khi gửi' }]\n\nconst now = Date.now()\nconst wait = COOLDOWN_MS - (now - (context.get('last') || 0))\nif (wait > 0) return [null, { payload: 'Vừa gửi xong, chờ ' + Math.ceil(wait / 1000) + ' giây rồi bấm lại' }]\n\nconst levelOf = (v, r) => (v >= r.green[0] && v <= r.green[1]) ? 0 : (v >= r.yellow[0] && v <= r.yellow[1]) ? 1 : 2\nconst b = flow.get('latestBpm')\nconst t = flow.get('latestTemp')\nconst lines = []\nlet worst = -1\nif (b && now - b.time < STALE_MS) {\n    const l = levelOf(b.value, BPM); worst = Math.max(worst, l)\n    lines.push('• Nhịp tim: ' + b.value + ' BPM (' + LABEL[l] + ')')\n} else {\n    lines.push('• Nhịp tim: chưa có số đo (chưa đặt ngón tay lên cảm biến)')\n}\nif (t && now - t.time < STALE_MS) {\n    if (t.value >= 35) { const l = levelOf(t.value, TEMP); worst = Math.max(worst, l); lines.push('• Nhiệt độ: ' + t.value.toFixed(1) + ' °C (' + LABEL[l] + ')') }\n    else lines.push('• Nhiệt độ: ' + t.value.toFixed(1) + ' °C (đầu dò chưa áp vào cơ thể)')\n} else {\n    lines.push('• Nhiệt độ: chưa có số đo')\n}\nconst overall = worst < 0 ? 'Chưa có dữ liệu' : LABEL[worst]\nconst time = new Date(now).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })\nconst text = '📋 BÁO CÁO SỨC KHỎE\\n' + lines.join('\\n') + '\\nĐánh giá chung: ' + overall + '\\nThời gian: ' + time +\n    '\\n\\n(Gửi thủ công từ bảng điều khiển — Hộp theo dõi sức khỏe, Nhóm 24)'\n\ncontext.set('last', now)\nnode.status({ fill: 'blue', shape: 'dot', text: 'gửi báo cáo lúc ' + time })\nreturn [{\n    text,\n    notifyResult: true,\n    notifyText: 'Đã gửi báo cáo qua Telegram'\n}, null]\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 1090,
+        "wires": [
+            [
+                "fn_tg_send"
+            ],
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "fn_mail_now",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Soạn báo cáo (email)",
+        "func": "// Bấm nút trên dashboard -> soạn báo cáo nhịp tim + nhiệt độ hiện tại -> gửi qua email\nconst COOLDOWN_MS = 10000   // chống bấm liên tục\nconst STALE_MS = 15000      // số liệu cũ hơn 15 giây coi như không có\nconst BPM = { green: [60, 100], yellow: [50, 120] }\nconst TEMP = { green: [36.0, 37.5], yellow: [35.0, 38.0] }\nconst LABEL = ['Bình thường', 'Cần chú ý', 'Nguy hiểm']\n\nconst s = flow.get('email', 'file') || {}\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(s.address || '')) return [null, { payload: 'Hãy nhập địa chỉ email hợp lệ trước khi gửi' }]\n\nconst now = Date.now()\nconst wait = COOLDOWN_MS - (now - (context.get('last') || 0))\nif (wait > 0) return [null, { payload: 'Vừa gửi xong, chờ ' + Math.ceil(wait / 1000) + ' giây rồi bấm lại' }]\n\nconst levelOf = (v, r) => (v >= r.green[0] && v <= r.green[1]) ? 0 : (v >= r.yellow[0] && v <= r.yellow[1]) ? 1 : 2\nconst b = flow.get('latestBpm')\nconst t = flow.get('latestTemp')\nconst lines = []\nlet worst = -1\nif (b && now - b.time < STALE_MS) {\n    const l = levelOf(b.value, BPM); worst = Math.max(worst, l)\n    lines.push('• Nhịp tim: ' + b.value + ' BPM (' + LABEL[l] + ')')\n} else {\n    lines.push('• Nhịp tim: chưa có số đo (chưa đặt ngón tay lên cảm biến)')\n}\nif (t && now - t.time < STALE_MS) {\n    if (t.value >= 35) { const l = levelOf(t.value, TEMP); worst = Math.max(worst, l); lines.push('• Nhiệt độ: ' + t.value.toFixed(1) + ' °C (' + LABEL[l] + ')') }\n    else lines.push('• Nhiệt độ: ' + t.value.toFixed(1) + ' °C (đầu dò chưa áp vào cơ thể)')\n} else {\n    lines.push('• Nhiệt độ: chưa có số đo')\n}\nconst overall = worst < 0 ? 'Chưa có dữ liệu' : LABEL[worst]\nconst time = new Date(now).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })\nconst text = '📋 BÁO CÁO SỨC KHỎE\\n' + lines.join('\\n') + '\\nĐánh giá chung: ' + overall + '\\nThời gian: ' + time +\n    '\\n\\n(Gửi thủ công từ bảng điều khiển — Hộp theo dõi sức khỏe, Nhóm 24)'\n\ncontext.set('last', now)\nnode.status({ fill: 'blue', shape: 'dot', text: 'gửi báo cáo lúc ' + time })\nreturn [{\n    subject: '[Báo cáo sức khỏe] ' + overall + ' — ' + time,\n    text,\n    notifyResult: true,\n    notifyText: 'Đã gửi báo cáo qua email tới ' + s.address\n}, null]\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 1200,
+        "wires": [
+            [
+                "fn_mail_send"
+            ],
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "fn_tg_settings",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Lưu cài đặt Telegram",
+        "func": "const s = flow.get('telegram', 'file') || { enabled: false, target: '' }\nconst before = { ...s }\nif (msg.topic === 'enabled') s.enabled = msg.payload === true\nif (msg.topic === 'target') s.target = String(msg.payload || '').trim()\nflow.set('telegram', s, 'file')\nnode.status({ fill: s.enabled ? 'green' : 'grey', shape: 'dot', text: (s.enabled ? 'bật' : 'tắt') + (s.target ? ' → ' + s.target : '') })\n\nif (!s.enabled) return [null, msg.topic === 'enabled' ? { payload: 'Đã tắt thông báo Telegram' } : null]\nif (!s.target) return [null, { payload: 'Hãy nhập Telegram (@username hoặc chat ID) để nhận cảnh báo' }]\nconst changed = !before.enabled || before.target !== s.target\nif (!changed) return null\nreturn [{\n    text: '✅ Hộp theo dõi sức khỏe đã kết nối.\\nBạn sẽ nhận cảnh báo tại đây khi nhịp tim < 50 hoặc > 120 BPM, hoặc nhiệt độ > 38 °C.',\n    notifyResult: true\n}, null]\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 1040,
+        "wires": [
+            [
+                "fn_tg_send"
+            ],
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "fn_mail_settings",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Lưu cài đặt email",
+        "func": "const s = flow.get('email', 'file') || { enabled: false, address: '' }\nconst before = { ...s }\nif (msg.topic === 'enabled') s.enabled = msg.payload === true\nif (msg.topic === 'address') s.address = String(msg.payload || '').trim()\nflow.set('email', s, 'file')\nnode.status({ fill: s.enabled ? 'green' : 'grey', shape: 'dot', text: (s.enabled ? 'bật' : 'tắt') + (s.address ? ' → ' + s.address : '') })\n\nif (!s.enabled) return [null, msg.topic === 'enabled' ? { payload: 'Đã tắt thông báo email' } : null]\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(s.address)) return [null, { payload: 'Hãy nhập địa chỉ email hợp lệ để nhận cảnh báo' }]\nconst changed = !before.enabled || before.address !== s.address\nif (!changed) return null\nreturn [{\n    subject: 'Hộp theo dõi sức khỏe — đã bật thông báo email',\n    text: 'Xin chào,\\n\\nBạn sẽ nhận email cảnh báo tại địa chỉ này khi nhịp tim < 50 hoặc > 120 BPM, hoặc nhiệt độ > 38 °C.\\n\\nHộp theo dõi sức khỏe — Nhóm 24',\n    notifyResult: true\n}, null]\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 1140,
+        "wires": [
+            [
+                "fn_mail_send"
+            ],
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "c_alert",
+        "type": "comment",
+        "z": "tab_main",
+        "name": "Kiểm tra ngưỡng: BPM < 50 hoặc > 120, nhiệt độ > 38 °C",
+        "info": "Cảnh báo khi vượt ngưỡng 3 lần đo liên tiếp (tránh nhiễu từ cảm biến); mỗi loại cảnh báo gửi lại tối đa 1 lần / 5 phút.",
+        "x": 990,
+        "y": 980,
+        "wires": []
+    },
+    {
+        "id": "fn_alert",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Kiểm tra ngưỡng",
+        "func": "const BPM_LOW = Number(env.get('BPM_LOW') || 50)\nconst BPM_HIGH = Number(env.get('BPM_HIGH') || 120)\nconst TEMP_HIGH = Number(env.get('TEMP_HIGH') || 38)\nconst CONSECUTIVE = 3\nconst COOLDOWN_MS = Number(env.get('ALERT_COOLDOWN_MINUTES') || 5) * 60000\n\nlet kind = null\nlet desc = ''\nif (msg.topic === 'bpm') {\n    if (msg.payload < BPM_LOW) { kind = 'bpm_low'; desc = 'Nhịp tim THẤP: ' + msg.payload + ' BPM (ngưỡng < ' + BPM_LOW + ')' }\n    else if (msg.payload > BPM_HIGH) { kind = 'bpm_high'; desc = 'Nhịp tim CAO: ' + msg.payload + ' BPM (ngưỡng > ' + BPM_HIGH + ')' }\n} else if (msg.topic === 'temp') {\n    if (msg.payload > TEMP_HIGH) { kind = 'temp_high'; desc = 'Nhiệt độ CAO: ' + msg.payload + ' °C (ngưỡng > ' + TEMP_HIGH + ' °C)' }\n} else {\n    return null\n}\n\n// Đếm số lần vượt ngưỡng liên tiếp cho từng loại cảm biến\nconst streak = context.get('streak') || {}\nconst sensor = msg.topic\nif (!kind) {\n    streak[sensor] = 0\n    context.set('streak', streak)\n    return null\n}\nstreak[sensor] = (streak[sensor] || 0) + 1\ncontext.set('streak', streak)\nif (streak[sensor] < CONSECUTIVE) {\n    node.status({ fill: 'yellow', shape: 'ring', text: desc + ' (' + streak[sensor] + '/' + CONSECUTIVE + ')' })\n    return null\n}\n\nconst last = context.get('lastAlert') || {}\nconst now = Date.now()\nif (now - (last[kind] || 0) < COOLDOWN_MS) return null\nlast[kind] = now\ncontext.set('lastAlert', last)\n\nconst time = new Date(now).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })\nconst text = '⚠️ CẢNH BÁO SỨC KHỎE\\n' + desc + '\\nThời gian: ' + time +\n    '\\n\\nHãy nghỉ ngơi và đo lại. Nếu tình trạng kéo dài, hãy liên hệ cơ sở y tế.'\nnode.status({ fill: 'red', shape: 'dot', text: desc + ' — ' + time })\n\nconst tg = flow.get('telegram', 'file') || {}\nconst em = flow.get('email', 'file') || {}\nreturn [\n    tg.enabled && tg.target ? { text } : null,\n    em.enabled && em.address ? { subject: '[Cảnh báo sức khỏe] ' + desc, text } : null,\n    { payload: '⚠️ ' + desc }\n]\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 1040,
+        "wires": [
+            [
+                "fn_tg_send"
+            ],
+            [
+                "fn_mail_send"
+            ],
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "fn_tg_send",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Chuẩn bị tin Telegram",
+        "func": "// Telegram Bot API gửi tin theo chat_id (số). Nếu người dùng nhập @username,\n// tìm chat_id trong các tin nhắn gần đây người đó đã gửi cho bot (getUpdates).\nconst token = (env.get('TELEGRAM_BOT_TOKEN') || '').trim()\nif (!token) {\n    node.status({ fill: 'red', shape: 'ring', text: 'chưa cấu hình TELEGRAM_BOT_TOKEN' })\n    return [null, { payload: 'Chưa cấu hình TELEGRAM_BOT_TOKEN trong file .env của Node-RED' }]\n}\nconst s = flow.get('telegram', 'file') || {}\nconst target = String(s.target || '').trim()\nif (!target) return null\n\nconst api = 'https://api.telegram.org/bot' + token + '/'\nconst cache = flow.get('telegramChatIds', 'file') || {}\nconst username = target.replace(/^@/, '').toLowerCase()\nconst chatId = /^-?\\d+$/.test(target) ? target : cache[username]\n\nif (chatId) {\n    return [{\n        url: api + 'sendMessage', method: 'POST', headers: { 'content-type': 'application/json' },\n        payload: { chat_id: chatId, text: msg.text },\n        tgAction: 'send', notifyResult: msg.notifyResult, notifyText: msg.notifyText\n    }, null]\n}\nreturn [{\n    url: api + 'getUpdates', method: 'GET', payload: '',\n    tgAction: 'resolve', tgUser: username, pendingText: msg.text, notifyResult: msg.notifyResult, notifyText: msg.notifyText\n}, null]\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1060,
+        "y": 1040,
+        "wires": [
+            [
+                "http_tg"
+            ],
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "http_tg",
+        "type": "http request",
+        "z": "tab_main",
+        "name": "Telegram Bot API",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1300,
+        "y": 1040,
+        "wires": [
+            [
+                "fn_tg_result"
+            ]
+        ]
+    },
+    {
+        "id": "fn_tg_result",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Xử lý phản hồi Telegram",
+        "func": "const r = msg.payload\nconst ok = r && typeof r === 'object' && r.ok === true\n\nif (msg.tgAction === 'resolve') {\n    if (!ok) {\n        node.status({ fill: 'red', shape: 'ring', text: 'getUpdates lỗi' })\n        return [null, { payload: 'Telegram lỗi: ' + ((r && r.description) || 'kiểm tra TELEGRAM_BOT_TOKEN') }]\n    }\n    let chatId = null\n    for (const up of (r.result || []).slice().reverse()) {\n        for (const m of [up.message, up.edited_message, up.my_chat_member, up.callback_query && up.callback_query.message]) {\n            if (!m) continue\n            const users = [m.from && m.from.username, m.chat && m.chat.username].filter(Boolean).map(u => u.toLowerCase())\n            if (users.includes(msg.tgUser)) { chatId = (m.chat && m.chat.id) || m.from.id; break }\n        }\n        if (chatId) break\n    }\n    if (!chatId) {\n        node.status({ fill: 'yellow', shape: 'ring', text: 'chưa tìm thấy @' + msg.tgUser })\n        return [null, { payload: 'Chưa tìm thấy @' + msg.tgUser + '. Hãy mở Telegram, tìm bot của hệ thống và gửi /start, sau đó tắt rồi bật lại thông báo (hoặc nhập chat ID dạng số).' }]\n    }\n    const cache = flow.get('telegramChatIds', 'file') || {}\n    cache[msg.tgUser] = chatId\n    flow.set('telegramChatIds', cache, 'file')\n    const api = msg.url.replace(/getUpdates$/, '')\n    return [{\n        url: api + 'sendMessage', method: 'POST', headers: { 'content-type': 'application/json' },\n        payload: { chat_id: chatId, text: msg.pendingText }, tgAction: 'send', notifyResult: msg.notifyResult, notifyText: msg.notifyText\n    }, null]\n}\n\nconst time = new Date().toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })\nif (ok) {\n    node.status({ fill: 'green', shape: 'dot', text: 'đã gửi lúc ' + time })\n    return [null, msg.notifyResult ? { payload: msg.notifyText || 'Đã gửi tin Telegram xác nhận' } : null]\n}\nconst reason = (r && r.description) || ('HTTP ' + msg.statusCode)\nnode.status({ fill: 'red', shape: 'ring', text: reason.slice(0, 40) })\nnode.error('Gửi Telegram thất bại: ' + reason)\nreturn [null, { payload: 'Gửi Telegram thất bại: ' + reason }]\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1300,
+        "y": 1100,
+        "wires": [
+            [
+                "http_tg"
+            ],
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "fn_mail_send",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Gửi email (Gmail SMTP)",
+        "func": "const user = (env.get('GMAIL_USER') || '').trim()\nconst pass = (env.get('GMAIL_APP_PASSWORD') || '').replace(/\\s+/g, '')\nif (!user || !pass) {\n    node.status({ fill: 'red', shape: 'ring', text: 'chưa cấu hình GMAIL_USER / GMAIL_APP_PASSWORD' })\n    return { payload: 'Chưa cấu hình GMAIL_USER và GMAIL_APP_PASSWORD trong file .env của Node-RED' }\n}\nconst s = flow.get('email', 'file') || {}\nif (!s.address) return null\n\nlet transport = context.get('transport')\nif (!transport || context.get('transportUser') !== user) {\n    transport = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } })\n    context.set('transport', transport)\n    context.set('transportUser', user)\n}\ntry {\n    await transport.sendMail({\n        from: '\"Hộp theo dõi sức khỏe\" <' + user + '>',\n        to: s.address,\n        subject: msg.subject,\n        text: msg.text\n    })\n    const time = new Date().toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })\n    node.status({ fill: 'green', shape: 'dot', text: 'đã gửi tới ' + s.address + ' lúc ' + time })\n    return msg.notifyResult ? { payload: msg.notifyText || ('Đã gửi email xác nhận tới ' + s.address) } : null\n} catch (err) {\n    context.set('transport', null)\n    node.status({ fill: 'red', shape: 'ring', text: err.message.slice(0, 40) })\n    node.error('Gửi email thất bại: ' + err.message)\n    return { payload: 'Gửi email thất bại: ' + err.message }\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "nodemailer",
+                "module": "nodemailer"
+            }
+        ],
+        "x": 1060,
+        "y": 1160,
+        "wires": [
+            [
+                "ui_notify"
+            ]
+        ]
+    },
+    {
+        "id": "c_restore",
+        "type": "comment",
+        "z": "tab_main",
+        "name": "Khôi phục trạng thái công tắc / ô nhập khi khởi động",
+        "info": "",
+        "x": 210,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "inj_restore",
+        "type": "inject",
+        "z": "tab_main",
+        "name": "Khi khởi động",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 1320,
+        "wires": [
+            [
+                "fn_restore"
+            ]
+        ]
+    },
+    {
+        "id": "fn_restore",
+        "type": "function",
+        "z": "tab_main",
+        "name": "Khôi phục cài đặt",
+        "func": "const tg = flow.get('telegram', 'file') || { enabled: false, target: '' }\nconst em = flow.get('email', 'file') || { enabled: false, address: '' }\nreturn [\n    { payload: !!tg.enabled }, { payload: tg.target || '' },\n    { payload: !!em.enabled }, { payload: em.address || '' }\n]\n",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 1320,
+        "wires": [
+            [
+                "sw_tg"
+            ],
+            [
+                "ti_tg"
+            ],
+            [
+                "sw_mail"
+            ],
+            [
+                "ti_mail"
+            ]
+        ]
+    },
+    {
+        "id": "ui_notify",
+        "type": "ui-notification",
+        "z": "tab_main",
+        "ui": "ui_base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Đóng",
+        "allowConfirm": false,
+        "confirmText": "OK",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Thông báo trên dashboard",
+        "x": 1560,
+        "y": 1100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "catch_all",
+        "type": "catch",
+        "z": "tab_main",
+        "name": "Bắt lỗi",
+        "scope": null,
+        "uncaught": false,
+        "x": 140,
+        "y": 1400,
+        "wires": [
+            [
+                "dbg_err"
+            ]
+        ]
+    },
+    {
+        "id": "dbg_err",
+        "type": "debug",
+        "z": "tab_main",
+        "name": "Lỗi",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "error",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 330,
+        "y": 1400,
+        "wires": []
+    },
+    {
+        "id": "tpl_css",
+        "type": "ui-template",
+        "z": "tab_main",
+        "group": "",
+        "page": "",
+        "ui": "ui_base",
+        "name": "CSS dashboard",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "site:style",
+        "className": "",
+        "x": 150,
+        "y": 1460,
+        "wires": [
+            []
+        ],
+        "format": "\n.hb-id1 { border-top: 5px solid #c0392b !important; }\n.hb-id2 { border-top: 5px solid #8e44ad !important; }\n.hb-id3 { border-top: 5px solid #2471a3 !important; }\n.hb-id4 { border-top: 5px solid #d35400 !important; }\n.hb-id6 { border-top: 5px solid #1e8449 !important; }\n.hb-id7 { border-top: 5px solid #b7950b !important; }\n.hb-id8 { border-top: 5px solid #2c3e50 !important; }\n.hb-metric { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 4px 2px; }\n.hb-metric-value { display: flex; align-items: baseline; gap: 6px; }\n.hb-num { font-size: 3.2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: #1f2933; }\n.hb-unit { font-size: 1.2rem; color: #52606d; }\n.hb-metric-time { font-size: 0.85rem; color: #7b8794; margin-top: 4px; }\n.hb-id1 .hb-num { color: #c0392b; }\n.hb-id3 .hb-num { color: #2471a3; }\n.hb-lcd-wrap { width: 100%; }\n.hb-lcd-label { font-size: 0.85rem; color: #52606d; margin-bottom: 4px; }\n.hb-lcd { display: inline-block; background: #9acd32; border: 6px solid #2e4a1e; border-radius: 6px; padding: 6px 10px;\n  font-family: 'Courier New', ui-monospace, monospace; font-size: 1.15rem; font-weight: 700; color: #1b2a10;\n  letter-spacing: 1px; box-shadow: inset 0 0 8px rgba(0,0,0,.25); }\n.hb-lcd-line { white-space: pre; line-height: 1.35; }\n.hb-note { font-size: 0.85rem; color: #52606d; display: flex; align-items: center; gap: 8px; }\n.hb-badge { color: #fff; font-weight: 700; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; }\n.hb-badge-id5 { background: #c2185b; }\n.hb-ledstatus { width: 100%; display: flex; flex-direction: column; gap: 6px; }\n.hb-ledbadge { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-weight: 700;\n  font-size: 1.05rem; padding: 4px 12px; border-radius: 999px; background: #eceff1; color: #455a64; }\n.hb-leddot { width: 12px; height: 12px; border-radius: 50%; background: currentColor; }\n.hb-ledbadge.hb-lv-green { background: #e8f5e9; color: #1e8449; }\n.hb-ledbadge.hb-lv-yellow { background: #fff8e1; color: #b7950b; }\n.hb-ledbadge.hb-lv-red { background: #fdecea; color: #c0392b; }\n.hb-ledbadge.hb-lv-manual { background: #e3f2fd; color: #1565c0; }\n.hb-ledparts { display: flex; gap: 8px; flex-wrap: wrap; }\n.hb-part { font-size: 0.85rem; padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; }\n.hb-part.hb-lv-green, .hb-c-green { color: #1e8449; }\n.hb-part.hb-lv-yellow, .hb-c-yellow { color: #b7950b; }\n.hb-part.hb-lv-red, .hb-c-red { color: #c0392b; }\n.hb-ledhint { font-size: 0.85rem; color: #7b8794; }\n.hb-ledlegend { display: flex; flex-direction: column; gap: 1px; font-size: 0.78rem; color: #52606d; }\n.hb-ledlegend b { display: inline-block; min-width: 38px; }\n"
+    },
+    {
+        "id": "c_sim",
+        "type": "comment",
+        "z": "tab_sim",
+        "name": "Giả lập ESP32 — chỉ dùng để thử khi chưa có phần cứng",
+        "info": "Bật tab này rồi Deploy: cứ 2 giây gửi nhịp tim, nhiệt độ giả lên MQTT. Có thể bấm nút để giả lập nhịp tim/nhiệt độ bất thường.",
+        "x": 270,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "sim_tick",
+        "type": "inject",
+        "z": "tab_sim",
+        "name": "Mỗi 2 giây",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 100,
+        "wires": [
+            [
+                "sim_fn"
+            ]
+        ]
+    },
+    {
+        "id": "sim_fever",
+        "type": "inject",
+        "z": "tab_sim",
+        "name": "Giả lập sốt 39 °C (30 s)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.5,
+        "topic": "",
+        "payload": "fever",
+        "payloadType": "str",
+        "x": 170,
+        "y": 160,
+        "wires": [
+            [
+                "sim_fn"
+            ]
+        ]
+    },
+    {
+        "id": "sim_tachy",
+        "type": "inject",
+        "z": "tab_sim",
+        "name": "Giả lập nhịp tim 135 (30 s)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.5,
+        "topic": "",
+        "payload": "tachy",
+        "payloadType": "str",
+        "x": 170,
+        "y": 200,
+        "wires": [
+            [
+                "sim_fn"
+            ]
+        ]
+    },
+    {
+        "id": "sim_fn",
+        "type": "function",
+        "z": "tab_sim",
+        "name": "Sinh dữ liệu giả",
+        "func": "const now = Date.now()\nif (msg.payload === 'fever' || msg.payload === 'tachy') {\n    context.set(msg.payload, now + 30000)\n    return null\n}\nconst t = now / 60000\nlet bpm = 76 + 8 * Math.sin(t) + (Math.random() * 6 - 3)\nlet temp = 36.6 + 0.2 * Math.sin(t / 3) + (Math.random() * 0.1 - 0.05)\nif ((context.get('tachy') || 0) > now) bpm = 135 + Math.random() * 5\nif ((context.get('fever') || 0) > now) temp = 39 + Math.random() * 0.3\nreturn [\n    { topic: 'healthbox/heartrate', payload: String(Math.round(bpm)) },\n    { topic: 'healthbox/temperature', payload: temp.toFixed(1) }\n]\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 140,
+        "wires": [
+            [
+                "sim_out"
+            ],
+            [
+                "sim_out"
+            ]
+        ]
+    },
+    {
+        "id": "sim_out",
+        "type": "mqtt out",
+        "z": "tab_sim",
+        "name": "Gửi như ESP32",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 650,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "sim_in_lcd",
+        "type": "mqtt in",
+        "z": "tab_sim",
+        "name": "healthbox/lcd",
+        "topic": "healthbox/lcd",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 280,
+        "wires": [
+            [
+                "sim_dbg"
+            ]
+        ]
+    },
+    {
+        "id": "sim_in_led",
+        "type": "mqtt in",
+        "z": "tab_sim",
+        "name": "healthbox/led",
+        "topic": "healthbox/led",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 320,
+        "wires": [
+            [
+                "sim_dbg"
+            ]
+        ]
+    },
+    {
+        "id": "sim_dbg",
+        "type": "debug",
+        "z": "tab_sim",
+        "name": "Lệnh ESP32 sẽ nhận",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "payload",
+        "statusType": "msg",
+        "x": 400,
+        "y": 300,
+        "wires": []
+    }
+]

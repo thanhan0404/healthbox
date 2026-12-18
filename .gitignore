@@ -1,0 +1,10 @@
+nodered/node_modules/
+nodered/.env
+nodered/context/
+nodered/.config.*.json
+nodered/.config.*.json.backup
+nodered/.flows.json.backup
+nodered/flows_cred.json
+nodered/package-lock.json
+nodered/lib/
+mosquitto.db
